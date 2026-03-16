@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Donut Casino</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#141e30,#243b55);
+color:white;
+text-align:center;
+margin:0;
+}
+
+h1{
+margin-top:60px;
+font-size:50px;
+}
+
+.box{
+background:#1e1e1e;
+width:350px;
+margin:auto;
+padding:40px;
+border-radius:15px;
+box-shadow:0 0 20px black;
+margin-top:50px;
+}
+
+button{
+padding:15px 40px;
+font-size:22px;
+border:none;
+border-radius:10px;
+background:#00c853;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#00e676;
+}
+
+#sonuc{
+font-size:30px;
+margin-top:20px;
+}
+
+#bakiye{
+font-size:22px;
+margin-bottom:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🎰 Donut Casino</h1>
+
+<div class="box">
+
+<div id="bakiye">Bakiye: 100 Coin</div>
+
+<p>Bahis: 10 Coin</p>
+<p>Kazanma şansı: %20</p>
+
+<button onclick="oyna()">Oyna</button>
+
+<div id="sonuc"></div>
+
+</div>
+
+<script>
+
+let bakiye = 100;
+
+function oyna(){
+
+if(bakiye < 10){
+document.getElementById("sonuc").innerHTML="❌ Paran bitti";
+return;
+}
+
+bakiye -= 10;
+
+let sayi = Math.floor(Math.random()*5)+1;
+
+if(sayi == 1){
+bakiye += 50;
+document.getElementById("sonuc").innerHTML="🎉 KAZANDIN +50";
+}else{
+document.getElementById("sonuc").innerHTML="❌ Kaybettin";
+}
+
+document.getElementById("bakiye").innerHTML="Bakiye: "+bakiye+" Coin";
+
+}
+
+</script>
+
+</body>
+</html>
